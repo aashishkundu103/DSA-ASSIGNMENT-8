@@ -1,0 +1,8 @@
+#include <bits/stdc++.h>
+using namespace std;
+struct Node { int data; Node *left,*right; Node(int x):data(x),left(NULL),right(NULL){} };
+Node* insert(Node* r,int x){if(!r)return new Node(x); if(x<r->data)r->left=insert(r->left,x); else if(x>r->data)r->right=insert(r->right,x); return r;}
+void inorder(Node* r){if(r){inorder(r->left);cout<<r->data<<" ";inorder(r->right);}}
+Node* sample(){Node* r=NULL; for(int x:{50,30,70,20,40,60,80})r=insert(r,x);return r;}
+Node* readTree(){int n;cin>>n; if(n<=0)return NULL;vector<int>a(n);for(int &x:a)cin>>x;if(a[0]==-1)return NULL;Node* r=new Node(a[0]);queue<Node*>q;q.push(r);int i=1;while(!q.empty()&&i<n){Node* t=q.front();q.pop();if(a[i]!=-1){t->left=new Node(a[i]);q.push(t->left);}i++;if(i<n){if(a[i]!=-1){t->right=new Node(a[i]);q.push(t->right);}i++;}}return r;}
+bool searchRec(Node*r,int x){if(!r)return false;if(r->data==x)return true;return searchRec(x<r->data?r->left:r->right,x);} bool searchIter(Node*r,int x){while(r){if(r->data==x)return true;r=x<r->data?r->left:r->right;}return false;} Node* minimum(Node*r){while(r&&r->left)r=r->left;return r;} Node* maximum(Node*r){while(r&&r->right)r=r->right;return r;} Node* successor(Node*r,int x){Node*s=NULL;while(r){if(r->data>x){s=r;r=r->left;}else r=r->right;}return s;} Node* predecessor(Node*r,int x){Node*s=NULL;while(r){if(r->data<x){s=r;r=r->right;}else r=r->left;}return s;} int main(){Node*r=sample();int x=50;cout<<boolalpha<<searchRec(r,x)<<" "<<searchIter(r,x)<<endl;cout<<minimum(r)->data<<" "<<maximum(r)->data<<endl;Node*s=successor(r,x),*p=predecessor(r,x);if(s)cout<<"Successor: "<<s->data<<endl;if(p)cout<<"Predecessor: "<<p->data<<endl;}
